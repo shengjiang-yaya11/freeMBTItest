@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线MBTI测试</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 测试引导页 -->
+        <div id="intro-page" class="page active">
+            <h1>MBTI性格测试</h1>
+            <p>MBTI（Myers-Briggs Type Indicator）是一种广泛使用的性格测试工具，通过四个维度将人格分为16种类型。</p>
+            <div class="dimension-info">
+                <h3>四个维度：</h3>
+                <ul>
+                    <li>外向(E) vs 内向(I)：能量来源</li>
+                    <li>感觉(S) vs 直觉(N)：信息获取方式</li>
+                    <li>思考(T) vs 情感(F)：决策方式</li>
+                    <li>判断(J) vs 知觉(P)：生活方式</li>
+                </ul>
+            </div>
+            <div class="test-length-selection">
+                <h3>选择测试长度：</h3>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="test-length" value="28" checked>
+                        <span class="radio-text">
+                            <strong>基础版（28题）</strong><br>
+                            <small>预计耗时：5分钟</small>
+                        </span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="test-length" value="50">
+                        <span class="radio-text">
+                            <strong>进阶版（50题）</strong><br>
+                            <small>预计耗时：10分钟</small>
+                        </span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="test-length" value="93">
+                        <span class="radio-text">
+                            <strong>专业版（93题）</strong><br>
+                            <small>预计耗时：18分钟</small>
+                        </span>
+                    </label>
+                </div>
+            </div>
+            <button id="start-test" class="btn primary-btn">开始测试</button>
+        </div>
+
+        <!-- 测试题目页 -->
+        <div id="test-page" class="page">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div id="progress" class="progress-fill"></div>
+                </div>
+                <div id="progress-text" class="progress-text">1/28</div>
+            </div>
+            <div class="question-container">
+                <h2 id="question-number">题目 1</h2>
+                <p id="question-text">当你要外出一整天，你会：</p>
+                <div class="options-container">
+                    <button class="option-btn" data-option="A">
+                        <span class="option-letter">A</span>
+                        <span class="option-text" id="option-a">计划要做什么和什么时候做</span>
+                    </button>
+                    <button class="option-btn" data-option="B">
+                        <span class="option-letter">B</span>
+                        <span class="option-text" id="option-b">说去就去</span>
+                    </button>
+                </div>
+            </div>
+            <div class="navigation-buttons">
+                <button id="prev-btn" class="btn secondary-btn" disabled>上一题</button>
+                <button id="next-btn" class="btn primary-btn">下一题</button>
+                <button id="submit-btn" class="btn success-btn" style="display: none;">提交测试</button>
+            </div>
+        </div>
+
+        <!-- 测试结果页 -->
+        <div id="result-page" class="page">
+            <h1>你的MBTI性格类型</h1>
+            <div class="result-card">
+                <div id="result-type" class="result-type">ISTJ</div>
+                <div id="result-title" class="result-title">物流师型人格</div>
+                <div class="dimension-results">
+                    <div class="dimension">
+                        <span class="dimension-label">外向(E) vs 内向(I)</span>
+                        <div class="dimension-bar">
+                            <div class="dimension-fill" id="ei-bar" style="width: 30%; background-color: #3498db;"></div>
+                        </div>
+                        <div class="dimension-value" id="ei-value">I (内向)</div>
+                    </div>
+                    <div class="dimension">
+                        <span class="dimension-label">感觉(S) vs 直觉(N)</span>
+                        <div class="dimension-bar">
+                            <div class="dimension-fill" id="sn-bar" style="width: 70%; background-color: #e74c3c;"></div>
+                        </div>
+                        <div class="dimension-value" id="sn-value">S (感觉)</div>
+                    </div>
+                    <div class="dimension">
+                        <span class="dimension-label">思考(T) vs 情感(F)</span>
+                        <div class="dimension-bar">
+                            <div class="dimension-fill" id="tf-bar" style="width: 60%; background-color: #2ecc71;"></div>
+                        </div>
+                        <div class="dimension-value" id="tf-value">T (思考)</div>
+                    </div>
+                    <div class="dimension">
+                        <span class="dimension-label">判断(J) vs 知觉(P)</span>
+                        <div class="dimension-bar">
+                            <div class="dimension-fill" id="jp-bar" style="width: 80%; background-color: #f39c12;"></div>
+                        </div>
+                        <div class="dimension-value" id="jp-value">J (判断)</div>
+                    </div>
+                </div>
+                <div id="result-description" class="result-description">
+                    ISTJ型人格的人是实际、逻辑、务实、有条不紊的人。他们重视事实和具体细节，喜欢按计划行事，是可靠和负责任的工作者。
+                </div>
+            </div>
+
+            <!-- 维度解析 -->
+            <div class="result-section">
+                <h2>维度详细解析</h2>
+                <div id="dimension-analysis" class="dimension-analysis">
+                    <!-- 动态生成维度解析内容 -->
+                </div>
+            </div>
+
+            <!-- 职业匹配 -->
+            <div class="result-section">
+                <h2>职业匹配建议</h2>
+                <div id="career-match" class="career-match">
+                    <ul>
+                        <!-- 动态生成职业匹配内容 -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 人际关系建议 -->
+            <div class="result-section">
+                <h2>人际关系建议</h2>
+                <div id="relationship-advice" class="relationship-advice">
+                    <!-- 动态生成人际关系建议内容 -->
+                </div>
+            </div>
+
+            <!-- 性格优势和劣势 -->
+            <div class="result-section">
+                <h2>性格优势与劣势</h2>
+                <div class="strengths-weaknesses">
+                    <div class="strengths">
+                        <h3>优势</h3>
+                        <ul id="strengths-list">
+                            <!-- 动态生成优势内容 -->
+                        </ul>
+                    </div>
+                    <div class="weaknesses">
+                        <h3>劣势</h3>
+                        <ul id="weaknesses-list">
+                            <!-- 动态生成劣势内容 -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button id="share-btn" class="btn primary-btn">分享结果</button>
+                <button id="retake-btn" class="btn secondary-btn">重新测试</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="results.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
